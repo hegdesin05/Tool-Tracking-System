@@ -7,7 +7,10 @@ import os
 
 app = Flask(__name__)
 
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+CORS(app, 
+     origins="*",
+     methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+     allow_headers=["Content-Type", "Authorization"])
 # Import blueprints
 from auth import auth_bp
 from tools_routes import tools_bp
