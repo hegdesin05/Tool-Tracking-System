@@ -6,8 +6,19 @@ from psycopg2.extras import RealDictCursor
 import os
 
 app = Flask(__name__)
-CORS(app)
 
+CORS(app, resources={
+    r"/api/*": {
+        "origins": [
+            "http://localhost:3000",  # Local development
+            "https://keen-dolphin-83355f.netlify.app",  # Your Netlify URL
+            "https://*.netlify.app"  # All Netlify preview deployments
+        ],
+        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        "allow_headers": ["Content-Type", "Authorization"],
+        "supports_credentials": True
+    }
+})
 # Import blueprints
 from auth import auth_bp
 from tools_routes import tools_bp
